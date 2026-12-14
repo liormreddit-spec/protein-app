@@ -264,6 +264,10 @@ $('settingsBtn').onclick = () => {
   $('apiKey').value = store.get('apiKey') || '';
   $('settingsMsg').textContent = '';
 };
+$('settingsBack').onclick = () => {
+  $('settings').hidden = true;
+  window.scrollTo({ top: 0 });
+};
 $('saveKey').onclick = () => {
   const key = $('apiKey').value.trim();
   key ? store.set('apiKey', key) : store.remove('apiKey');
