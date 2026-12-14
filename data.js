@@ -45,18 +45,18 @@ export function rank(query, items) {
 export function searchUsda(query) {
   return cached('usda:' + query.toLowerCase(), 90 * DAY, async () => {
     const key = store.get('apiKey') || 'DEMO_KEY';
+    // בקשת GET פשוטה, בלי כותרות מיוחדות: USDA חוסם מהדפדפן בקשות עם כותרת X-Api-Key.
+    // מנוע החיפוש מחזיר שגיאה 400 על תווים כמו / וסוגריים, ולכן הם מוסרים מהשאילתה.
+    const clean = query.replace(/[\/\\()\[\]"':!^~*?{}]/g, ' ');
+    const url = `${USDA}?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(clean)}&pageSize=50` +
+      '&dataType=SR%20Legacy,Foundation,Survey%20%28FNDDS%29';
     let res;
     try {
-      res = await fetch(USDA, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Api-Key': key },
-        // מנוע החיפוש של USDA מחזיר שגיאה 400 על תווים כמו / וסוגריים
-        body: JSON.stringify({ query: query.replace(/[\/\\()\[\]"':!^~*?{}]/g, ' '), dataType: ['SR Legacy', 'Foundation', 'Survey (FNDDS)'], pageSize: 50 }),
-      });
+      res = await fetch(url);
     } catch {
       throw new Error('אין חיבור למאגר USDA. בדקו את האינטרנט ונסו שוב.');
     }
-    if (res.status === 429) throw new Error('נגמרה מכסת הבקשות ל-USDA. נסו בעוד שעה, או הזינו מפתח חינמי בהגדרות.');
+    if (res.status === 429) throw new Error('נגמרה מכסת הבקשות ל-USDA. הזינו מפתח חינמי בהגדרות, או נסו שוב מחר.');
     if (res.status === 403) throw new Error('מפתח ה-API נדחה. בדקו אותו בהגדרות.');
     if (!res.ok) throw new Error('שגיאה ממאגר USDA (' + res.status + ')');
     const json = await res.json();
