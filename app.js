@@ -31,7 +31,30 @@ function showResult(...kids) {
   $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-function usdaView(food, items, chosen, title) {
+// חלבון במנה: המשקל מגיע מהמשתמש, כי אי אפשר למדוד אותו מתמונה.
+let grams = ''; // נשמר כשעוברים בין פריטים, ומתאפס בתמונה חדשה
+function portionView(per100) {
+  const out = el('p', { className: 'total' });
+  const input = el('input', { type: 'number', inputMode: 'numeric', min: '1', max: '5000', value: grams, placeholder: 'גרמים' });
+  input.setAttribute('aria-label', 'משקל המנה בגרמים');
+  const update = () => {
+    grams = input.value;
+    const g = Number(grams);
+    out.textContent = g > 0 && g <= 5000
+      ? `${(per100 * g / 100).toFixed(1)} גרם חלבון במנה של ${g} גרם`
+      : 'הזינו משקל כדי לקבל את כמות החלבון במנה';
+  };
+  input.oninput = update;
+  const quick = el('div', { className: 'chips' }, ...[50, 100, 150, 250].map(g =>
+    el('button', { type: 'button', textContent: g + ' גרם', onclick: () => { input.value = g; update(); } })));
+  update();
+  return el('div', { className: 'portion' },
+    el('h2', { textContent: 'כמה יש במנה?' }), input, quick, out,
+    el('p', { className: 'muted', textContent: 'לדיוק טוב, שקלו את המזון. משקל לפי העין נותן הערכה גסה.' }));
+}
+
+function usdaView(
+food, items, chosen, title) {
   const item = items[chosen];
   const kids = [el('h2', { textContent: title })];
   if (!item) {
@@ -42,6 +65,7 @@ function usdaView(food, items, chosen, title) {
     el('div', { className: 'big', textContent: item.protein.toFixed(1) + '%' }),
     el('p', { textContent: `כ-${item.protein.toFixed(1)} גרם חלבון ל-100 גרם` }),
   );
+  kids.push(portionView(item.protein));
   if (food?.note && chosen === 0) kids.push(el('p', { className: 'warn', textContent: food.note }));
   const link = el('a', {
     href: `https://fdc.nal.usda.gov/food-details/${encodeURIComponent(item.id)}/nutrients`,
@@ -130,6 +154,7 @@ function showGuesses({ verdict, guesses }) {
 }
 
 async function onFoodPhoto(file) {
+  grams = '';
   const mine = ++ticket;
   $('guesses').hidden = true;
   $('result').hidden = true;
@@ -174,6 +199,7 @@ async function readBarcode(canvas) {
 }
 
 async function showProduct(code) {
+  grams = '';
   const mine = ++ticket;
   $('guesses').hidden = true;
   $('result').hidden = true;
@@ -195,7 +221,8 @@ async function showProduct(code) {
       kids.push(el('p', { className: 'warn', textContent: 'המוצר קיים במאגר, אבל לא הוזן לו ערך חלבון. בדקו על האריזה.' }));
     else
       kids.push(el('div', { className: 'big', textContent: p.protein.toFixed(1) + '%' }),
-        el('p', { textContent: `כ-${p.protein.toFixed(1)} גרם חלבון ל-100 גרם` }));
+        el('p', { textContent: `כ-${p.protein.toFixed(1)} גרם חלבון ל-100 גרם` }),
+        portionView(p.protein));
     kids.push(el('div', { className: 'source' },
       el('div', { textContent: 'מקור: Open Food Facts (נתונים שמשתמשים הזינו)' }),
       el('div', { textContent: 'ברקוד: ' + code }), link));
