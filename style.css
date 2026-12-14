@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: #f2f5f3; color: #16231c; line-height: 1.5; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #1f6f4a; color: #fff; }
+header h1 { font-size: 1.3rem; margin: 0; }
+header .ghost { color: #fff; border-color: #ffffff80; }
+main { max-width: 520px; margin: 0 auto; padding: 12px; }
+.card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px #0001; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.row { display: flex; gap: 8px; margin-bottom: 8px; }
+.row > * { flex: 1; min-width: 0; }
+button, .btn { font: inherit; font-weight: 600; border: 1px solid #1f6f4a; border-radius: 10px; padding: 12px; background: #fff; color: #1f6f4a; cursor: pointer; text-align: center; }
+.btn.primary { background: #1f6f4a; color: #fff; }
+.btn.wide { display: block; }
+.ghost { background: transparent; }
+form.row button { flex: 0 0 auto; }
+input:not([type=file]) { font: inherit; font-size: 16px; padding: 10px; border: 1px solid #c5d1ca; border-radius: 10px; width: 100%; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: #4d6357; margin-bottom: 8px; }
+#preview { width: 100%; max-height: 320px; object-fit: contain; border-radius: 14px; margin-bottom: 12px; }
+progress { width: 100%; height: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { padding: 8px 12px; border-radius: 999px; font-weight: 500; }
+.chips button[aria-pressed=true] { background: #1f6f4a; color: #fff; }
+.big { font-size: 3.2rem; font-weight: 800; color: #1f6f4a; line-height: 1.1; }
+.muted { color: #5d6f65; font-size: .92rem; }
+.warn { background: #fff4d6; border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
+.source { border-top: 1px solid #e3e9e5; margin-top: 10px; padding-top: 8px; font-size: .9rem; overflow-wrap: anywhere; }
+.alts button { display: block; width: 100%; text-align: left; direction: ltr; margin-bottom: 6px; font-weight: 400; font-size: .9rem; padding: 8px; }
+footer { font-size: .85rem; color: #5d6f65; padding: 0 6px 24px; }
+a { color: #1f6f4a; }

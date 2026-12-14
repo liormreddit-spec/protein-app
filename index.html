@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6f4a">
+<title>כמה חלבון?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>כמה חלבון?</h1>
+  <button id="settingsBtn" class="ghost" type="button">הגדרות</button>
+</header>
+
+<main>
+  <section id="settings" class="card" hidden>
+    <h2>מפתח USDA (לא חובה)</h2>
+    <p>בלי מפתח האפליקציה משתמשת ב-DEMO_KEY, שמוגבל לכמה עשרות בקשות ביום.
+       מפתח אישי חינמי: <a href="https://fdc.nal.usda.gov/api-key-signup" target="_blank" rel="noopener">fdc.nal.usda.gov/api-key-signup</a></p>
+    <input id="apiKey" type="password" dir="ltr" autocomplete="off" placeholder="API key">
+    <div class="row">
+      <button id="saveKey" type="button">שמירה במכשיר</button>
+      <button id="clearCache" type="button" class="ghost">ניקוי מטמון</button>
+    </div>
+    <p id="settingsMsg" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <label class="btn primary">📷 צילום מזון
+        <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+      <label class="btn">🖼️ מהגלריה
+        <input id="gallery" type="file" accept="image/*" hidden>
+      </label>
+    </div>
+    <label class="btn wide">▮▯▮ מוצר ארוז: צילום ברקוד
+      <input id="barcodePhoto" type="file" accept="image/*" capture="environment" hidden>
+    </label>
+    <details>
+      <summary>הקלדת מספר ברקוד ידנית</summary>
+      <form id="barcodeForm" class="row">
+        <input id="barcodeNum" inputmode="numeric" dir="ltr" placeholder="7290000000000">
+        <button>חיפוש</button>
+      </form>
+    </details>
+  </section>
+
+  <div id="status" class="card" role="status" hidden>
+    <p id="statusText"></p>
+    <progress id="progress" max="100" hidden></progress>
+  </div>
+
+  <img id="preview" alt="התמונה שנבחרה" hidden>
+
+  <section id="guesses" class="card" hidden>
+    <h2 id="guessTitle"></h2>
+    <p id="guessNote" class="muted"></p>
+    <div id="chips" class="chips"></div>
+  </section>
+
+  <section id="result" class="card" hidden></section>
+
+  <section class="card">
+    <h2>תיקון או חיפוש ידני</h2>
+    <form id="searchForm" class="row">
+      <input id="searchInput" placeholder="למשל: חומוס, או באנגלית: tofu" autocomplete="off">
+      <button>חיפוש</button>
+    </form>
+    <div id="searchResults" class="chips"></div>
+  </section>
+
+  <footer>
+    <p>זו <strong>הערכה לפי ערכים טיפוסיים</strong> של סוג המזון, לא מדידה של המנה שצולמה.
+       מתכון, כמות שמן או מותג יכולים לשנות את המספר.</p>
+    <p>הזיהוי נעשה במכשיר שלך והתמונה לא נשלחת לשום מקום. שם המזון או מספר הברקוד נשלחים למאגר כדי להביא את הנתון.</p>
+    <p>מקורות: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> ·
+       <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL)</p>
+  </footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
