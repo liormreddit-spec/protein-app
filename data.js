@@ -42,8 +42,22 @@ export function rank(query, items) {
   return [...items].sort((a, b) => score(b) - score(a));
 }
 
-export function searchUsda(query) {
-  return cached('usda:' + query.toLowerCase(), 90 * DAY, async () => {
+// ערכי המאכלים שברשימה נמצאים בתוך האפליקציה (נבנים ב-dev/build-nutrition.html),
+// כך שהם לא תלויים במפתח או במכסה. רק חיפוש חופשי פונה ל-USDA.
+let table = null;
+async function bundled(query) {
+  table ||= fetch(new URL('./nutrition.json', import.meta.url))
+    .then(r => (r.ok ? r.json() : Promise.reject(new Error('nutrition.json'))));
+  try {
+    return (await table)[query] || null;
+  } catch {
+    table = null; // ננסה שוב בפעם הבאה; בינתיים פונים ל-USDA
+    return null;
+  }
+}
+
+export async function searchUsda(query) {
+  return (await bundled(query)) || cached('usda:' + query.toLowerCase(), 90 * DAY, async () => {
     const key = store.get('apiKey') || 'DEMO_KEY';
     // בקשת GET פשוטה, בלי כותרות מיוחדות: USDA חוסם מהדפדפן בקשות עם כותרת X-Api-Key.
     // מנוע החיפוש מחזיר שגיאה 400 על תווים כמו / וסוגריים, ולכן הם מוסרים מהשאילתה.

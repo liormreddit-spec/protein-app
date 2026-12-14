@@ -8,7 +8,7 @@ const F = (he, clip, q, note = '', syn = '') => ({ he, clip, q, note, syn });
 
 export const FOODS = [
   // פירות
-  F('תפוח', 'an apple', 'Apples, raw, with skin'),
+  F('תפוח', 'an apple', 'Apples, raw, with skin (Includes foods for USDA\'s Food Distribution Program)'),
   F('בננה', 'a banana', 'Bananas, raw'),
   F('תפוז', 'an orange fruit', 'Oranges, raw, all commercial varieties'),
   F('קלמנטינה', 'a tangerine', 'Tangerines, (mandarin oranges), raw', '', 'מנדרינה'),
@@ -78,7 +78,7 @@ export const FOODS = [
   F('פלאפל', 'falafel balls', 'Falafel, home-prepared'),
   F('טחינה', 'tahini, a smooth beige sesame paste', 'Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)', 'זה ערך של טחינה גולמית. טחינה מוכנה עם מים מכילה פחות.'),
   F('עדשים', 'cooked lentils', 'Lentils, mature seeds, cooked, boiled, without salt'),
-  F('מג׳דרה', 'mujadara, rice with lentils and fried onions', 'Lentils and rice', 'קירוב: אורז עם קטניות, בלי הבצל המטוגן.', 'מגדרה'),
+  F('מג׳דרה', 'mujadara, rice with lentils and fried onions', 'Rice, white, with lentils, NS as to fat', 'קירוב: אורז עם עדשים. מג׳דרה עם הרבה שמן ובצל שונה במעט.', 'מגדרה'),
   F('שעועית', 'cooked beans', 'Beans, kidney, all types, mature seeds, cooked, boiled, without salt'),
   F('אפונה', 'green peas', 'Peas, green, cooked, boiled, drained, without salt'),
   F('אדממה', 'edamame pods', 'Edamame, frozen, prepared'),
@@ -102,7 +102,7 @@ export const FOODS = [
   F('ג׳חנון', 'jachnun yemenite rolled pastry', null),
   F('סביח', 'sabich, pita stuffed with fried eggplant and egg', null),
   // מרקים, חטיפים ומתוקים
-  F('מרק', 'a bowl of soup', 'Soup, vegetable, canned, prepared with equal volume water', 'קירוב: מרק ירקות. מרק עם עוף או קטניות מכיל יותר.'),
+  F('מרק', 'a bowl of soup', 'Soup, vegetarian vegetable, canned, prepared with equal volume water', 'קירוב: מרק ירקות. מרק עם עוף או קטניות מכיל יותר.'),
   F('צ׳יפס', 'french fries', 'Fast foods, potato, french fried in vegetable oil', '', 'ציפס'),
   F('שקדים', 'almonds', 'Nuts, almonds', '', 'שקד'),
   F('אגוזי מלך', 'walnuts', 'Nuts, walnuts, english', '', 'אגוז'),
@@ -110,7 +110,7 @@ export const FOODS = [
   F('קשיו', 'cashew nuts', 'Nuts, cashew nuts, dry roasted, without salt added'),
   F('חמאת בוטנים', 'peanut butter', 'Peanut butter, smooth style, without salt'),
   F('שוקולד', 'a chocolate bar', 'Candies, milk chocolate'),
-  F('עוגה', 'a slice of cake', 'Cake, chocolate, commercially prepared with chocolate frosting', 'קירוב: עוגת שוקולד.'),
+  F('עוגה', 'a slice of cake', 'Cake, chocolate, commercially prepared with chocolate frosting, in-store bakery', 'קירוב: עוגת שוקולד.'),
   F('עוגיות', 'cookies', 'Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched', '', 'עוגיה'),
   F('חלבה', 'halva', 'Candies, halavah, plain', '', 'חלווה'),
   F('קרמבו / מלבי', 'malabi milk pudding', 'Puddings, vanilla, ready-to-eat', 'קירוב: פודינג חלבי.', 'מלבי פודינג'),
